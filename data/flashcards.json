@@ -1,0 +1,10 @@
+[
+  {"id":"f1","question":"What is the powerhouse of the cell?","answer":"Mitochondria - produces ATP through cellular respiration","difficulty":"easy","category":"Biology","chapter":"Cell Biology","learned":true},
+  {"id":"f2","question":"State Newton's Second Law of Motion","answer":"Force = Mass × Acceleration (F = ma). The acceleration of an object is directly proportional to the net force and inversely proportional to its mass.","difficulty":"medium","category":"Physics","chapter":"Mechanics","learned":false},
+  {"id":"f3","question":"What is Avogadro's Number?","answer":"6.022 × 10²³ - the number of atoms, molecules, or other particles in one mole of a substance.","difficulty":"easy","category":"Chemistry","chapter":"Mole Concept","learned":true},
+  {"id":"f4","question":"Define osmosis","answer":"The movement of water molecules through a selectively permeable membrane from an area of lower solute concentration to an area of higher solute concentration.","difficulty":"medium","category":"Biology","chapter":"Cell Biology","learned":false},
+  {"id":"f5","question":"What is Ohm's Law?","answer":"V = IR, where V is voltage (volts), I is current (amperes), and R is resistance (ohms).","difficulty":"easy","category":"Physics","chapter":"Electricity","learned":true},
+  {"id":"f6","question":"What are the products of photosynthesis?","answer":"Glucose (C₆H₁₂O₆) and Oxygen (O₂). The equation is: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂","difficulty":"medium","category":"Biology","chapter":"Photosynthesis","learned":false},
+  {"id":"f7","question":"What is the molecular formula of water?","answer":"H₂O - two hydrogen atoms bonded to one oxygen atom.","difficulty":"easy","category":"Chemistry","chapter":"Basic Chemistry","learned":true},
+  {"id":"f8","question":"Define kinetic energy","answer":"KE = ½mv² - the energy possessed by an object due to its motion, where m is mass and v is velocity.","difficulty":"medium","category":"Physics","chapter":"Work & Energy","learned":false}
+]

@@ -1,0 +1,22 @@
+[
+  {"id":"c1","subjectId":"s3","title":"Number System","estimatedTime":120,"totalQuestions":180},
+  {"id":"c2","subjectId":"s3","title":"Algebra","estimatedTime":150,"totalQuestions":220},
+  {"id":"c3","subjectId":"s3","title":"Geometry","estimatedTime":140,"totalQuestions":200},
+  {"id":"c4","subjectId":"s3","title":"Trigonometry","estimatedTime":130,"totalQuestions":190},
+  {"id":"c5","subjectId":"s3","title":"Statistics","estimatedTime":100,"totalQuestions":150},
+  {"id":"c6","subjectId":"s4","title":"Mechanics","estimatedTime":160,"totalQuestions":240},
+  {"id":"c7","subjectId":"s4","title":"Heat & Thermodynamics","estimatedTime":130,"totalQuestions":190},
+  {"id":"c8","subjectId":"s4","title":"Waves & Optics","estimatedTime":140,"totalQuestions":210},
+  {"id":"c9","subjectId":"s4","title":"Electricity & Magnetism","estimatedTime":150,"totalQuestions":230},
+  {"id":"c10","subjectId":"s5","title":"Periodic Table","estimatedTime":120,"totalQuestions":180},
+  {"id":"c11","subjectId":"s5","title":"Chemical Bonding","estimatedTime":130,"totalQuestions":200},
+  {"id":"c12","subjectId":"s5","title":"Organic Chemistry","estimatedTime":160,"totalQuestions":250},
+  {"id":"c13","subjectId":"s6","title":"Cell Biology","estimatedTime":140,"totalQuestions":210},
+  {"id":"c14","subjectId":"s6","title":"Genetics","estimatedTime":150,"totalQuestions":230},
+  {"id":"c15","subjectId":"s6","title":"Ecology","estimatedTime":120,"totalQuestions":180},
+  {"id":"c16","subjectId":"s14","title":"Human Physiology","estimatedTime":180,"totalQuestions":320},
+  {"id":"c17","subjectId":"s14","title":"Plant Biology","estimatedTime":150,"totalQuestions":260},
+  {"id":"c18","subjectId":"s14","title":"Genetics & Evolution","estimatedTime":160,"totalQuestions":280},
+  {"id":"c19","subjectId":"s17","title":"বাংলা সাহিত্য","estimatedTime":140,"totalQuestions":220},
+  {"id":"c20","subjectId":"s17","title":"বাংলা ব্যাকরণ","estimatedTime":130,"totalQuestions":200}
+]

@@ -1,0 +1,35 @@
+{
+  "weeklyData": [
+    {"day":"Mon","questions":45,"correct":38,"time":90},
+    {"day":"Tue","questions":62,"correct":55,"time":120},
+    {"day":"Wed","questions":38,"correct":30,"time":75},
+    {"day":"Thu","questions":75,"correct":68,"time":150},
+    {"day":"Fri","questions":50,"correct":44,"time":100},
+    {"day":"Sat","questions":90,"correct":82,"time":180},
+    {"day":"Sun","questions":55,"correct":49,"time":110}
+  ],
+  "monthlyData": [
+    {"week":"Week 1","questions":320,"correct":280},
+    {"week":"Week 2","questions":380,"correct":340},
+    {"week":"Week 3","questions":290,"correct":252},
+    {"week":"Week 4","questions":415,"correct":375}
+  ],
+  "subjectPerformance": [
+    {"subject":"Physics","accuracy":82,"questions":450},
+    {"subject":"Chemistry","accuracy":75,"questions":380},
+    {"subject":"Biology","accuracy":88,"questions":520},
+    {"subject":"Mathematics","accuracy":70,"questions":600},
+    {"subject":"English","accuracy":91,"questions":280},
+    {"subject":"Bangla","accuracy":85,"questions":320}
+  ],
+  "stats": {
+    "totalQuestions":4250,
+    "correctAnswers":3612,
+    "accuracy":85,
+    "studyHours":186,
+    "streak":23,
+    "rank":12,
+    "xp":8750,
+    "level":42
+  }
+}

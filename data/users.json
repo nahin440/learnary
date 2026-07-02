@@ -1,0 +1,12 @@
+[
+  {"id":"u1","name":"Rafi Ahmed","avatar":"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80","level":42,"xp":8750,"streak":23,"rank":1,"institute":"Dhaka College","badge":"🏆","totalQuestions":3250,"accuracy":87},
+  {"id":"u2","name":"Tasnim Sultana","avatar":"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80","level":39,"xp":7890,"streak":18,"rank":2,"institute":"Notre Dame College","badge":"⭐","totalQuestions":2980,"accuracy":91},
+  {"id":"u3","name":"Mehedi Hasan","avatar":"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80","level":37,"xp":7250,"streak":15,"rank":3,"institute":"Rajuk Uttara Model College","badge":"🥉","totalQuestions":2750,"accuracy":83},
+  {"id":"u4","name":"Nusrat Jahan","avatar":"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80","level":35,"xp":6800,"streak":12,"rank":4,"institute":"Viqarunnisa Noon College","badge":"🎯","totalQuestions":2500,"accuracy":89},
+  {"id":"u5","name":"Sabbir Rahman","avatar":"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80","level":33,"xp":6200,"streak":20,"rank":5,"institute":"Sylhet Government College","badge":"🔥","totalQuestions":2300,"accuracy":85},
+  {"id":"u6","name":"Priya Das","avatar":"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80","level":31,"xp":5800,"streak":8,"rank":6,"institute":"Eden Mohila College","badge":"💎","totalQuestions":2100,"accuracy":88},
+  {"id":"u7","name":"Imran Khan","avatar":"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80","level":29,"xp":5400,"streak":14,"rank":7,"institute":"Comilla Victoria College","badge":"🎓","totalQuestions":1950,"accuracy":82},
+  {"id":"u8","name":"Fahmida Akter","avatar":"https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=100&q=80","level":27,"xp":5000,"streak":10,"rank":8,"institute":"Chittagong College","badge":"🌟","totalQuestions":1800,"accuracy":86},
+  {"id":"u9","name":"Tanvir Islam","avatar":"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80","level":25,"xp":4600,"streak":7,"rank":9,"institute":"Mymensingh Zilla School","badge":"⚡","totalQuestions":1650,"accuracy":80},
+  {"id":"u10","name":"Sharmin Akter","avatar":"https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80","level":23,"xp":4200,"streak":5,"rank":10,"institute":"Khulna Model School","badge":"🎪","totalQuestions":1500,"accuracy":84}
+]

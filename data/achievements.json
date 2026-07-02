@@ -1,0 +1,14 @@
+[
+  {"id":"a1","name":"First Step","description":"Complete your first practice session","xp":50,"icon":"🎯","unlocked":true,"progress":100,"category":"Practice"},
+  {"id":"a2","name":"Streak Starter","description":"Maintain a 7-day study streak","xp":200,"icon":"🔥","unlocked":true,"progress":100,"category":"Streak"},
+  {"id":"a3","name":"Century Club","description":"Answer 100 questions correctly","xp":500,"icon":"💯","unlocked":true,"progress":100,"category":"Questions"},
+  {"id":"a4","name":"Perfect Score","description":"Get 100% in a mock exam","xp":1000,"icon":"⭐","unlocked":false,"progress":75,"category":"Exam"},
+  {"id":"a5","name":"Speed Demon","description":"Complete 50 questions in under 30 minutes","xp":300,"icon":"⚡","unlocked":false,"progress":60,"category":"Speed"},
+  {"id":"a6","name":"Math Master","description":"Score 90%+ in 10 Math practice sessions","xp":750,"icon":"🔢","unlocked":false,"progress":40,"category":"Subject"},
+  {"id":"a7","name":"Biology Expert","description":"Complete all Biology chapters","xp":600,"icon":"🌱","unlocked":false,"progress":55,"category":"Subject"},
+  {"id":"a8","name":"Social Learner","description":"Help 10 students in community","xp":400,"icon":"🤝","unlocked":true,"progress":100,"category":"Community"},
+  {"id":"a9","name":"Night Owl","description":"Study after 10 PM for 5 days","xp":150,"icon":"🦉","unlocked":true,"progress":100,"category":"Special"},
+  {"id":"a10","name":"Top 10","description":"Reach top 10 in weekly leaderboard","xp":800,"icon":"🏆","unlocked":false,"progress":30,"category":"Leaderboard"},
+  {"id":"a11","name":"Knowledge Seeker","description":"Complete 1000 questions","xp":1500,"icon":"📚","unlocked":false,"progress":67,"category":"Questions"},
+  {"id":"a12","name":"Consistent Learner","description":"Study every day for a month","xp":2000,"icon":"📅","unlocked":false,"progress":23,"category":"Streak"}
+]

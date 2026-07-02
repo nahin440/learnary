@@ -1,0 +1,22 @@
+[
+  {"id":"s1","examId":"ssc","name":"Bangla","icon":"🇧🇩","chapterCount":12,"totalQuestions":1800,"color":"#0ea5e9"},
+  {"id":"s2","examId":"ssc","name":"English","icon":"🇬🇧","chapterCount":10,"totalQuestions":1600,"color":"#8b5cf6"},
+  {"id":"s3","examId":"ssc","name":"Mathematics","icon":"🔢","chapterCount":15,"totalQuestions":2200,"color":"#f97316"},
+  {"id":"s4","examId":"ssc","name":"Physics","icon":"⚡","chapterCount":11,"totalQuestions":1700,"color":"#ef4444"},
+  {"id":"s5","examId":"ssc","name":"Chemistry","icon":"🧪","chapterCount":13,"totalQuestions":1900,"color":"#10b981"},
+  {"id":"s6","examId":"ssc","name":"Biology","icon":"🌱","chapterCount":12,"totalQuestions":1800,"color":"#ec4899"},
+  {"id":"s7","examId":"ssc","name":"ICT","icon":"💻","chapterCount":8,"totalQuestions":1200,"color":"#eab308"},
+  {"id":"s8","examId":"hsc","name":"Bangla","icon":"🇧🇩","chapterCount":14,"totalQuestions":2000,"color":"#0ea5e9"},
+  {"id":"s9","examId":"hsc","name":"English","icon":"🇬🇧","chapterCount":12,"totalQuestions":1800,"color":"#8b5cf6"},
+  {"id":"s10","examId":"hsc","name":"Physics","icon":"⚡","chapterCount":16,"totalQuestions":2400,"color":"#ef4444"},
+  {"id":"s11","examId":"hsc","name":"Chemistry","icon":"🧪","chapterCount":15,"totalQuestions":2200,"color":"#10b981"},
+  {"id":"s12","examId":"hsc","name":"Biology","icon":"🌱","chapterCount":14,"totalQuestions":2100,"color":"#ec4899"},
+  {"id":"s13","examId":"hsc","name":"Mathematics","icon":"🔢","chapterCount":17,"totalQuestions":2600,"color":"#f97316"},
+  {"id":"s14","examId":"medical","name":"Biology","icon":"🌱","chapterCount":18,"totalQuestions":3200,"color":"#10b981"},
+  {"id":"s15","examId":"medical","name":"Chemistry","icon":"🧪","chapterCount":16,"totalQuestions":2800,"color":"#8b5cf6"},
+  {"id":"s16","examId":"medical","name":"Physics","icon":"⚡","chapterCount":14,"totalQuestions":2400,"color":"#ef4444"},
+  {"id":"s17","examId":"bcs","name":"Bangla","icon":"🇧🇩","chapterCount":20,"totalQuestions":3500,"color":"#0ea5e9"},
+  {"id":"s18","examId":"bcs","name":"English","icon":"🇬🇧","chapterCount":18,"totalQuestions":3200,"color":"#8b5cf6"},
+  {"id":"s19","examId":"bcs","name":"General Knowledge","icon":"🌍","chapterCount":22,"totalQuestions":4000,"color":"#f97316"},
+  {"id":"s20","examId":"bcs","name":"Mathematics","icon":"🔢","chapterCount":16,"totalQuestions":2800,"color":"#ec4899"}
+]
