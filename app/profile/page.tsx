@@ -1,7 +1,8 @@
 "use client";
 import { motion } from "framer-motion";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { RiFireFill, RiTrophyFill, RiStarFill, RiUserFill, RiEditLine, RiCameraLine } from "react-icons/ri";
+import { RiFireFill, RiTrophyFill, RiStarFill, RiUserFill, RiEditLine, RiCameraLine, RiFileEditFill, RiFocus3Fill, RiMedalFill } from "react-icons/ri";
+import { getIcon } from "@/lib/icon-map";
 import analytics from "@/data/analytics.json";
 import achievements from "@/data/achievements.json";
 
@@ -10,6 +11,13 @@ const In = ({ children, delay=0, className="" }: any) => (
 );
 
 const unlocked = achievements.filter(a => a.unlocked);
+
+const STAT_CARDS = [
+  { l:"Questions Solved", v:"3,250", icon:RiFileEditFill, c:"#0ea5e9" },
+  { l:"Current Streak",   v:"23 days", icon:RiFireFill, c:"#f97316" },
+  { l:"Accuracy Rate",    v:"87%",  icon:RiFocus3Fill, c:"#10b981" },
+  { l:"Badges Earned",    v:`${unlocked.length}`, icon:RiMedalFill, c:"#fbbf24" },
+];
 
 export default function Profile() {
   return (
@@ -39,12 +47,12 @@ export default function Profile() {
               </div>
               <div className="flex-1 pt-2 sm:pb-2">
                 <div className="flex flex-wrap items-center gap-3 mb-1">
-                  <h1 className="font-display text-3xl text-white">Rafi Ahmed</h1>
+                  <h1 className="font-display text-3xl" style={{ color:"var(--text)" }}>Rafi Ahmed</h1>
                   <span className="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1" style={{ background:"rgba(251,191,36,0.15)", color:"#fbbf24", border:"1px solid rgba(251,191,36,0.3)" }}>
                     <RiTrophyFill/> Level 42
                   </span>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold" style={{ background:"rgba(14,165,233,0.15)", color:"#38bdf8", border:"1px solid rgba(14,165,233,0.3)" }}>
-                    🔥 23 Day Streak
+                  <span className="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1" style={{ background:"rgba(14,165,233,0.15)", color:"#38bdf8", border:"1px solid rgba(14,165,233,0.3)" }}>
+                    <RiFireFill/> 23 Day Streak
                   </span>
                 </div>
                 <p className="text-sm" style={{ color:"var(--text-muted)" }}>Dhaka College · SSC 2025 · Joined August 2024</p>
@@ -69,18 +77,16 @@ export default function Profile() {
 
             {/* Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                { l:"Questions Solved", v:"3,250", icon:"📝", c:"#0ea5e9" },
-                { l:"Current Streak",   v:"23 days", icon:"🔥", c:"#f97316" },
-                { l:"Accuracy Rate",    v:"87%",  icon:"🎯", c:"#10b981" },
-                { l:"Badges Earned",    v:`${unlocked.length}`, icon:"🏅", c:"#fbbf24" },
-              ].map((s,i)=>(
-                <div key={i} className="rounded-2xl p-4 border text-center" style={{ background:"var(--surface)", borderColor:"var(--border)" }}>
-                  <div className="text-xl mb-1">{s.icon}</div>
-                  <p className="font-bold text-white text-lg" style={{ color:s.c }}>{s.v}</p>
-                  <p className="text-xs mt-0.5" style={{ color:"var(--text-muted)" }}>{s.l}</p>
-                </div>
-              ))}
+              {STAT_CARDS.map((s,i)=>{
+                const StatIcon = s.icon;
+                return (
+                  <div key={i} className="rounded-2xl p-4 border text-center" style={{ background:"var(--surface)", borderColor:"var(--border)" }}>
+                    <div className="text-xl mb-1 flex justify-center" style={{ color:s.c }}><StatIcon/></div>
+                    <p className="font-bold text-lg" style={{ color:s.c }}>{s.v}</p>
+                    <p className="text-xs mt-0.5" style={{ color:"var(--text-muted)" }}>{s.l}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -90,7 +96,7 @@ export default function Profile() {
         {/* Activity chart */}
         <In delay={0.1} className="lg:col-span-2">
           <div className="rounded-2xl p-6 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
-            <h2 className="font-bold text-white mb-4">Weekly Activity</h2>
+            <h2 className="font-bold mb-4" style={{ color:"var(--text)" }}>Weekly Activity</h2>
             <ResponsiveContainer width="100%" height={180}>
               <AreaChart data={analytics.weeklyData}>
                 <defs>
@@ -110,16 +116,19 @@ export default function Profile() {
         {/* Badges */}
         <In delay={0.15}>
           <div className="rounded-2xl p-6 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
-            <h2 className="font-bold text-white mb-4">Recent Badges</h2>
+            <h2 className="font-bold mb-4" style={{ color:"var(--text)" }}>Recent Badges</h2>
             <div className="grid grid-cols-3 gap-2">
-              {unlocked.slice(0,9).map((b,i)=>(
-                <motion.div key={b.id} whileHover={{ scale:1.15 }}
-                  className="flex flex-col items-center gap-1 p-2 rounded-xl cursor-pointer transition-all"
-                  style={{ background:"var(--surface)" }}>
-                  <span className="text-2xl">{b.icon}</span>
-                  <span className="text-xs text-center leading-tight" style={{ color:"var(--text-muted)" }}>{b.name}</span>
-                </motion.div>
-              ))}
+              {unlocked.slice(0,9).map((b,i)=>{
+                const BIcon = getIcon(b.icon);
+                return (
+                  <motion.div key={b.id} whileHover={{ scale:1.15 }}
+                    className="flex flex-col items-center gap-1 p-2 rounded-xl cursor-pointer transition-all"
+                    style={{ background:"var(--surface)" }}>
+                    <span className="text-2xl" style={{ color:"#fbbf24" }}><BIcon/></span>
+                    <span className="text-xs text-center leading-tight" style={{ color:"var(--text-muted)" }}>{b.name}</span>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </In>
@@ -128,12 +137,12 @@ export default function Profile() {
       {/* Subject mastery */}
       <In delay={0.2} className="mt-6">
         <div className="rounded-2xl p-6 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
-          <h2 className="font-bold text-white mb-5">Subject Mastery</h2>
+          <h2 className="font-bold mb-5" style={{ color:"var(--text)" }}>Subject Mastery</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {analytics.subjectPerformance.map((s,i)=>(
               <div key={i} className="p-4 rounded-xl border" style={{ background:"var(--surface)", borderColor:"var(--border)" }}>
                 <div className="flex justify-between mb-2">
-                  <span className="font-semibold text-sm text-white">{s.subject}</span>
+                  <span className="font-semibold text-sm" style={{ color:"var(--text)" }}>{s.subject}</span>
                   <span className="text-xs font-bold" style={{ color:s.accuracy>=85?"#10b981":s.accuracy>=70?"#0ea5e9":"#ef4444" }}>{s.accuracy}%</span>
                 </div>
                 <div className="h-1.5 rounded-full overflow-hidden" style={{ background:"var(--border)" }}>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/lib/theme";
-import { RiHome5Fill,RiBarChartBoxFill,RiPenNibFill,RiFileListFill,RiFileEditFill,RiVideoFill,RiBook3Fill,RiFlashlightFill,RiRefreshLine,RiRobot2Fill,RiTrophyFill,RiCommunityFill,RiMedalFill,RiBookmarkFill,RiSettingsFill,RiSearchLine,RiFireFill,RiArrowLeftSLine,RiArrowRightSLine,RiUserFill,RiHomeLine } from "react-icons/ri";
+import { RiHome5Fill,RiBarChartBoxFill,RiPenNibFill,RiFileListFill,RiFileEditFill,RiVideoFill,RiBook3Fill,RiFlashlightFill,RiRefreshLine,RiRobot2Fill,RiTrophyFill,RiCommunityFill,RiMedalFill,RiBookmarkFill,RiSettingsFill,RiSearchLine,RiFireFill,RiArrowLeftSLine,RiArrowRightSLine,RiUserFill,RiHomeLine,RiArrowLeftLine } from "react-icons/ri";
 
 const NAV=[
   {href:"/dashboard",    label:"Dashboard",     icon:RiBarChartBoxFill, c:"#8b5cf6"},
@@ -38,36 +38,38 @@ export default function AppSidebar() {
       className="hidden lg:flex flex-col fixed left-0 top-0 h-screen z-40 overflow-hidden"
       style={{ background: dark?"linear-gradient(180deg,#060d18 0%,#091522 100%)":"linear-gradient(180deg,#fff 0%,#f0f9ff 100%)", borderRight:"1px solid var(--bdr)" }}
     >
-      {/* Logo */}
+      {/* Logo — links back to the marketing home page */}
       <div className="flex items-center px-4 py-4 border-b flex-shrink-0" style={{borderColor:"var(--bdr)"}}>
-        <motion.div animate={{rotate:360}} transition={{duration:20,repeat:Infinity,ease:"linear"}}
-          className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sky-sm"
-          style={{background:"linear-gradient(135deg,#0ea5e9,#0369a1)"}}>
-          <RiFireFill className="text-white text-lg"/>
-        </motion.div>
-        <AnimatePresence>
-          {!col && (
-            <motion.div initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-10}} transition={{duration:.2}} className="ml-3 overflow-hidden">
-              <p className="font-display text-xl" style={{color:"var(--txt)"}}>learnry</p>
-              <p className="text-xs text-brand">Smart Learning</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <button onClick={()=>setCol(c=>!c)} className="ml-auto p-1 rounded-lg transition-colors" style={{color:"var(--mut)"}}>
+        <Link href="/" className="flex items-center min-w-0 group">
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sky-sm animate-spin-slow"
+            style={{background:"linear-gradient(135deg,#0ea5e9,#0369a1)"}}>
+            <RiFireFill className="text-white text-lg"/>
+          </div>
+          <AnimatePresence>
+            {!col && (
+              <motion.div initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-10}} transition={{duration:.2}} className="ml-3 overflow-hidden">
+                <p className="font-display text-xl transition-colors group-hover:text-brand" style={{color:"var(--txt)"}}>Learnary</p>
+                <p className="text-xs text-brand">Smart Learning</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Link>
+        <button onClick={()=>setCol(c=>!c)} className="ml-auto p-1 rounded-lg transition-colors flex-shrink-0" style={{color:"var(--mut)"}}>
           {col?<RiArrowRightSLine/>:<RiArrowLeftSLine/>}
         </button>
       </div>
 
-      {/* Back to home */}
-      {!col && (
-        <div className="px-3 pt-3 pb-1 flex-shrink-0">
-          <Link href="/">
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium glass transition-all" style={{color:"var(--mut)"}}>
-              <RiHomeLine className="flex-shrink-0"/> <span>Back to Home</span>
-            </div>
-          </Link>
-        </div>
-      )}
+      {/* Back to home — always visible, clear affordance */}
+      <div className="px-3 pt-3 pb-1 flex-shrink-0">
+        <Link href="/">
+          <motion.div whileHover={{ x: col ? 0 : 3 }} whileTap={{ scale:0.97 }}
+            className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium glass transition-all"
+            style={{ color:"var(--mut)" }}>
+            <RiArrowLeftLine className="flex-shrink-0" />
+            {!col && <span>Back to Home</span>}
+          </motion.div>
+        </Link>
+      </div>
 
       {/* User mini card */}
       {!col && (

@@ -3,12 +3,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/lib/theme";
-import { RiSearchLine, RiBellFill, RiFireFill, RiCoinsLine, RiSunLine, RiMoonLine, RiCloseLine } from "react-icons/ri";
+import { getIcon } from "@/lib/icon-map";
+import { RiSearchLine, RiBellFill, RiFireFill, RiCoinsLine, RiSunLine, RiMoonLine, RiCloseLine, RiArrowLeftLine } from "react-icons/ri";
 
 const NOTIFS = [
-  { icon:"🏆", title:"Achievement Unlocked!", msg:"Earned 'Streak Master' badge", time:"2m", color:"#fbbf24" },
-  { icon:"⏰", title:"Practice Reminder",     msg:"Keep your 23-day streak!",     time:"1h", color:"#0ea5e9" },
-  { icon:"📝", title:"New Mock Exam",         msg:"HSC 2025 full mock is live",    time:"3h", color:"#10b981" },
+  { icon:"trophy",       title:"Achievement Unlocked!", msg:"Earned 'Streak Master' badge", time:"2m", color:"#fbbf24" },
+  { icon:"reminder",     title:"Practice Reminder",     msg:"Keep your 23-day streak!",     time:"1h", color:"#0ea5e9" },
+  { icon:"announcement", title:"New Mock Exam",         msg:"HSC 2025 full mock is live",    time:"3h", color:"#10b981" },
 ];
 
 export default function AppTopBar() {
@@ -23,12 +24,21 @@ export default function AppTopBar() {
         backdropFilter: "blur(20px)",
         borderColor: "var(--bdr)",
       }}>
-      {/* Mobile brand */}
-      <div className="lg:hidden flex items-center gap-2 mr-3">
-        <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background:"linear-gradient(135deg,#0ea5e9,#0369a1)" }}>
-          <RiFireFill className="text-white text-sm"/>
-        </div>
-        <span className="font-display text-lg" style={{ color:"var(--txt)" }}>learnry</span>
+      {/* Mobile: explicit back-to-home + linked logo */}
+      <div className="lg:hidden flex items-center gap-1 mr-2 flex-shrink-0 min-w-0">
+        <Link href="/" aria-label="Back to home" className="flex-shrink-0">
+          <motion.div whileTap={{ scale:0.9 }}
+            className="w-9 h-9 rounded-xl flex items-center justify-center glass mr-1"
+            style={{ color:"var(--mut)" }}>
+            <RiArrowLeftLine className="text-lg" />
+          </motion.div>
+        </Link>
+        <Link href="/" className="flex items-center gap-2 min-w-0">
+          <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background:"linear-gradient(135deg,#0ea5e9,#0369a1)" }}>
+            <RiFireFill className="text-white text-sm"/>
+          </div>
+          <span className="font-display text-lg truncate" style={{ color:"var(--txt)" }}>Learnary</span>
+        </Link>
       </div>
 
       {/* Search bar */}
@@ -89,26 +99,31 @@ export default function AppTopBar() {
                   animate={{ opacity:1, y:0,  scale:1  }}
                   exit={{   opacity:0, y:-8, scale:.95 }}
                   transition={{ duration:.15 }}
-                  className="absolute right-0 top-12 w-80 rounded-2xl shadow-card-dk z-50 overflow-hidden"
-                  style={{ background:"var(--card)", border:"1px solid var(--bdr)" }}>
+                  className="absolute right-0 top-12 w-80 rounded-2xl shadow-card-dk z-50 overflow-hidden glass"
+                  style={{ border:"1px solid var(--bdr)" }}>
                   <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor:"var(--bdr)" }}>
                     <p className="font-bold" style={{ color:"var(--txt)" }}>Notifications</p>
                     <button onClick={() => setShowN(false)} style={{ color:"var(--mut)" }}><RiCloseLine/></button>
                   </div>
-                  {NOTIFS.map((n,i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 border-b last:border-0 cursor-pointer transition-all"
-                      style={{ borderColor:"var(--bdr)" }}
-                      onMouseEnter={e=>(e.currentTarget.style.background="var(--surf)")}
-                      onMouseLeave={e=>(e.currentTarget.style.background="")}>
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ background:`${n.color}22` }}>{n.icon}</div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold" style={{ color:"var(--txt)" }}>{n.title}</p>
-                        <p className="text-xs mt-0.5" style={{ color:"var(--mut)" }}>{n.msg}</p>
-                        <p className="text-xs mt-1" style={{ color:"var(--mut)", opacity:.6 }}>{n.time} ago</p>
+                  {NOTIFS.map((n,i) => {
+                    const NIcon = getIcon(n.icon);
+                    return (
+                      <div key={i} className="flex items-start gap-3 p-4 border-b last:border-0 cursor-pointer transition-all"
+                        style={{ borderColor:"var(--bdr)" }}
+                        onMouseEnter={e=>(e.currentTarget.style.background="var(--surf)")}
+                        onMouseLeave={e=>(e.currentTarget.style.background="")}>
+                        <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ background:`${n.color}22` }}>
+                          <NIcon style={{ color:n.color }} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold" style={{ color:"var(--txt)" }}>{n.title}</p>
+                          <p className="text-xs mt-0.5" style={{ color:"var(--mut)" }}>{n.msg}</p>
+                          <p className="text-xs mt-1" style={{ color:"var(--mut)", opacity:.6 }}>{n.time} ago</p>
+                        </div>
+                        <span className="w-2 h-2 bg-brand rounded-full flex-shrink-0 mt-1"/>
                       </div>
-                      <span className="w-2 h-2 bg-brand rounded-full flex-shrink-0 mt-1"/>
-                    </div>
-                  ))}
+                    );
+                  })}
                   <div className="p-3 text-center border-t" style={{ borderColor:"var(--bdr)" }}>
                     <Link href="/notifications" onClick={() => setShowN(false)} className="text-sm text-brand hover:text-brand-2 font-medium transition-colors">See all →</Link>
                   </div>

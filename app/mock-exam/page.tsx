@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { RiTimeLine, RiCheckboxCircleFill, RiArrowRightLine, RiArrowLeftLine, RiGridFill } from "react-icons/ri";
+import { RiTimeLine, RiCheckboxCircleFill, RiArrowRightLine, RiArrowLeftLine, RiGridFill, RiFileEditFill, RiTimerFlashFill, RiBookOpenFill, RiTrophyFill, RiStarFill, RiEmotionHappyFill } from "react-icons/ri";
 import questions from "@/data/questions.json";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
@@ -59,13 +59,16 @@ export default function MockExam() {
         </div>
 
         <div className="grid grid-cols-3 gap-4">
-          {[{l:"Questions",v:"30",icon:"📝"},{l:"Duration",v:`${examDuration}m`,icon:"⏱️"},{l:"Subjects",v:"Mixed",icon:"📚"}].map((s,i)=>(
+          {[{l:"Questions",v:"30",icon:RiFileEditFill},{l:"Duration",v:`${examDuration}m`,icon:RiTimerFlashFill},{l:"Subjects",v:"Mixed",icon:RiBookOpenFill}].map((s,i)=>{
+            const SIcon = s.icon;
+            return (
             <div key={i} className="rounded-xl p-4 border text-center" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
-              <div className="text-2xl mb-1">{s.icon}</div>
+              <div className="text-2xl mb-1 flex justify-center" style={{ color:"#38bdf8" }}><SIcon/></div>
               <p className="font-bold" style={{ color:"var(--text)" }}>{s.v}</p>
               <p className="text-xs" style={{ color:"var(--text-muted)" }}>{s.l}</p>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="rounded-2xl p-5 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
@@ -89,7 +92,10 @@ export default function MockExam() {
   if (stage==="result") return (
     <div className="px-4 sm:px-6 lg:px-8 py-8 max-w-4xl mx-auto">
       <div className="text-center mb-8">
-        <motion.div initial={{ scale:0 }} animate={{ scale:1 }} transition={{ type:"spring", bounce:0.5 }} className="text-6xl mb-4">{accuracy>=80?"🏆":accuracy>=60?"⭐":"💪"}</motion.div>
+        <motion.div initial={{ scale:0 }} animate={{ scale:1 }} transition={{ type:"spring", bounce:0.5 }} className="text-6xl mb-4 flex justify-center"
+          style={{ color: accuracy>=80?"#fbbf24":accuracy>=60?"#38bdf8":"#f97316" }}>
+          {accuracy>=80?<RiTrophyFill/>:accuracy>=60?<RiStarFill/>:<RiEmotionHappyFill/>}
+        </motion.div>
         <h1 className="font-display text-5xl mb-2" style={{ color:"var(--text)" }}>Exam Complete!</h1>
         <p style={{ color:"var(--text-muted)" }}>You scored {Math.max(0,score).toFixed(2)} out of {EXAM_QUESTIONS.length}</p>
       </div>

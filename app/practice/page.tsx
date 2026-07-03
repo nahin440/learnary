@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { RiArrowRightLine, RiArrowLeftLine, RiBookmarkLine, RiBookmarkFill, RiLightbulbLine, RiCheckboxCircleFill, RiCloseCircleFill, RiRefreshLine } from "react-icons/ri";
+import { RiArrowRightLine, RiArrowLeftLine, RiBookmarkLine, RiBookmarkFill, RiLightbulbLine, RiCheckboxCircleFill, RiCloseCircleFill, RiRefreshLine, RiTrophyFill, RiStarFill, RiEmotionHappyFill } from "react-icons/ri";
 import exams from "@/data/exams.json";
 import subjects from "@/data/subjects.json";
 import questions from "@/data/questions.json";
@@ -43,7 +43,7 @@ export default function Practice() {
       <div className="relative rounded-3xl overflow-hidden mb-8 h-40">
         <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=70" alt="" className="w-full h-full object-cover opacity-40" />
         <div className="absolute inset-0 flex flex-col justify-center px-8" style={{ background:"linear-gradient(90deg,rgba(8,14,24,0.95),rgba(8,14,24,0.5))" }}>
-          <h1 className="font-display text-4xl text-white">Start Practice</h1>
+          <h1 className="font-display text-4xl" style={{ color:"var(--text)" }}>Start Practice</h1>
           <p className="text-slate-400 mt-1">Customize your session and sharpen your skills</p>
         </div>
       </div>
@@ -51,7 +51,7 @@ export default function Practice() {
       <div className="space-y-5">
         {/* Exam grid */}
         <div className="rounded-2xl p-6 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
-          <h2 className="font-bold text-white mb-4">Select Exam</h2>
+          <h2 className="font-bold mb-4" style={{ color:"var(--text)" }}>Select Exam</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {exams.map(exam => (
               <motion.button key={exam.id} whileHover={{ scale:1.03 }} whileTap={{ scale:0.97 }}
@@ -69,7 +69,7 @@ export default function Practice() {
 
         <div className="grid sm:grid-cols-2 gap-5">
           <div className="rounded-2xl p-6 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
-            <h2 className="font-bold text-white mb-4">Difficulty</h2>
+            <h2 className="font-bold mb-4" style={{ color:"var(--text)" }}>Difficulty</h2>
             <div className="flex gap-2">
               {["all","easy","medium","hard"].map(d => (
                 <button key={d} onClick={() => setDiff(d)}
@@ -82,7 +82,7 @@ export default function Practice() {
           </div>
           <div className="rounded-2xl p-6 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
             <div className="flex justify-between mb-4">
-              <h2 className="font-bold text-white">Questions</h2>
+              <h2 className="font-bold" style={{ color:"var(--text)" }}>Questions</h2>
               <span className="text-brand-300 font-bold text-lg">{qCount}</span>
             </div>
             <input type="range" min={5} max={50} step={5} value={qCount} onChange={e => setQCount(+e.target.value)}
@@ -102,10 +102,11 @@ export default function Practice() {
 
   if (stage === "result") return (
     <div className="px-4 sm:px-6 lg:px-8 py-10 max-w-2xl mx-auto text-center">
-      <motion.div initial={{ scale:0 }} animate={{ scale:1 }} transition={{ type:"spring", bounce:0.5 }} className="text-7xl mb-5">
-        {accuracy>=80?"🏆":accuracy>=60?"⭐":"💪"}
+      <motion.div initial={{ scale:0 }} animate={{ scale:1 }} transition={{ type:"spring", bounce:0.5 }} className="text-7xl mb-5 flex justify-center"
+        style={{ color: accuracy>=80?"#fbbf24":accuracy>=60?"#38bdf8":"#f97316" }}>
+        {accuracy>=80?<RiTrophyFill/>:accuracy>=60?<RiStarFill/>:<RiEmotionHappyFill/>}
       </motion.div>
-      <h1 className="font-display text-5xl text-white mb-2">Session Complete!</h1>
+      <h1 className="font-display text-5xl mb-2" style={{ color:"var(--text)" }}>Session Complete!</h1>
       <p className="mb-8" style={{ color:"var(--text-muted)" }}>Here's your performance breakdown</p>
       <div className="grid grid-cols-3 gap-4 mb-8">
         {[
@@ -159,7 +160,7 @@ export default function Practice() {
       <motion.div key={cur} initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }}
         className="rounded-3xl p-6 sm:p-8 border mb-5" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
         <div className="flex gap-4 mb-6">
-          <p className="text-white text-lg leading-relaxed flex-1">{q.question}</p>
+          <p className="text-lg leading-relaxed flex-1" style={{ color:"var(--text)" }}>{q.question}</p>
           <span className={`px-2.5 py-1 rounded-xl text-xs font-bold flex-shrink-0 h-fit ${q.difficulty==="easy"?"bg-green-500/15 text-green-400":q.difficulty==="medium"?"bg-yellow-500/15 text-yellow-400":"bg-red-500/15 text-red-400"}`}>{q.difficulty}</span>
         </div>
         <div className="space-y-3">

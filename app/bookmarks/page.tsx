@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import questions from "@/data/questions.json";
 import courses from "@/data/courses.json";
-import { RiBookmarkFill, RiLightbulbLine, RiStarFill } from "react-icons/ri";
+import { RiBookmarkFill, RiLightbulbLine, RiStarFill, RiFileTextLine } from "react-icons/ri";
 
 const tabs = ["Questions","Courses","Notes"];
 
@@ -63,7 +63,7 @@ export default function Bookmarks() {
       )}
       {tab==="Notes" && (
         <div className="text-center py-16">
-          <div className="text-5xl mb-4">📝</div>
+          <div className="text-5xl mb-4 flex justify-center" style={{ color:"var(--text-muted)" }}><RiFileTextLine/></div>
           <p className="font-bold text-xl mb-2" style={{ color:"var(--text)" }}>No notes bookmarked</p>
           <p style={{ color:"var(--text-muted)" }}>Save notes from Books & Notes section</p>
         </div>

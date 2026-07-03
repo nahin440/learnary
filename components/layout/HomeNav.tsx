@@ -34,12 +34,11 @@ export default function HomeNav() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5">
-            <motion.div animate={{ rotate:360 }} transition={{ duration:20, repeat:Infinity, ease:"linear" }}
-              className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sky-sm"
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sky-sm animate-spin-slow"
               style={{ background:"linear-gradient(135deg,#0ea5e9,#0369a1)" }}>
               <RiFireFill className="text-white text-lg"/>
-            </motion.div>
-            <span className="font-display text-xl" style={{ color:"var(--txt)" }}>learnry</span>
+            </div>
+            <span className="font-display text-xl" style={{ color:"var(--txt)" }}>Learnary</span>
           </Link>
 
           {/* Desktop links */}

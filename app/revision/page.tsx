@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { RiRefreshLine, RiCheckFill, RiArrowRightLine } from "react-icons/ri";
+import { RiRefreshLine, RiCheckFill, RiArrowRightLine, RiClipboardLine } from "react-icons/ri";
 
 const revisionItems = [
   { id:"r1", subject:"Physics", chapter:"Mechanics", topic:"Newton's Laws", dueIn:"Today", priority:"high", lastRevised:"3 days ago", mastery:72 },
@@ -69,7 +69,7 @@ export default function Revision() {
         ))}
         {tab==="completed" && completed.size===0 && (
           <div className="text-center py-12">
-            <div className="text-5xl mb-4">📋</div>
+            <div className="text-5xl mb-4 flex justify-center" style={{ color:"var(--text-muted)" }}><RiClipboardLine/></div>
             <p className="font-bold text-xl mb-2" style={{ color:"var(--text)" }}>No completed revisions</p>
             <p style={{ color:"var(--text-muted)" }}>Complete today's items to see them here</p>
           </div>

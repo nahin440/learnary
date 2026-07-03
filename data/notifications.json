@@ -1,8 +1,8 @@
 [
-  {"id":"n1","type":"achievement","title":"Achievement Unlocked!","message":"You earned the 'Streak Starter' badge for 7 days streak!","time":"2 min ago","read":false,"icon":"🏆"},
-  {"id":"n2","type":"reminder","title":"Daily Practice Reminder","message":"You haven't practiced today yet. Complete 30 questions to maintain your streak!","time":"1 hour ago","read":false,"icon":"⏰"},
-  {"id":"n3","type":"announcement","title":"New Mock Exam Available","message":"HSC 2025 full mock exam is now available. Test your preparation!","time":"3 hours ago","read":false,"icon":"📝"},
-  {"id":"n4","type":"system","title":"Weekly Report Ready","message":"Your weekly performance report is ready. Check your analytics!","time":"1 day ago","read":true,"icon":"📊"},
-  {"id":"n5","type":"community","title":"New Reply on Your Post","message":"Tasnim Sultana replied to your post about Physics tips.","time":"2 days ago","read":true,"icon":"💬"},
-  {"id":"n6","type":"achievement","title":"New Badge Earned","message":"You've unlocked the 'Century Club' badge! 100 correct answers!","time":"3 days ago","read":true,"icon":"💯"}
+  {"id":"n1","type":"achievement","title":"Achievement Unlocked!","message":"You earned the 'Streak Starter' badge for 7 days streak!","time":"2 min ago","read":false,"icon":"trophy"},
+  {"id":"n2","type":"reminder","title":"Daily Practice Reminder","message":"You haven't practiced today yet. Complete 30 questions to maintain your streak!","time":"1 hour ago","read":false,"icon":"reminder"},
+  {"id":"n3","type":"announcement","title":"New Mock Exam Available","message":"HSC 2025 full mock exam is now available. Test your preparation!","time":"3 hours ago","read":false,"icon":"announcement"},
+  {"id":"n4","type":"system","title":"Weekly Report Ready","message":"Your weekly performance report is ready. Check your analytics!","time":"1 day ago","read":true,"icon":"report"},
+  {"id":"n5","type":"community","title":"New Reply on Your Post","message":"Tasnim Sultana replied to your post about Physics tips.","time":"2 days ago","read":true,"icon":"reply"},
+  {"id":"n6","type":"achievement","title":"New Badge Earned","message":"You've unlocked the 'Century Club' badge! 100 correct answers!","time":"3 days ago","read":true,"icon":"hundred"}
 ]

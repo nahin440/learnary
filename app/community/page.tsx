@@ -83,12 +83,12 @@ export default function Community() {
                   <div className="flex items-center gap-3 mb-4">
                     <img src={post.avatar} alt="" loading="lazy" className="w-10 h-10 rounded-xl object-cover border" style={{ borderColor:"var(--border)" }} />
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-white text-sm">{post.author}</p>
+                      <p className="font-semibold text-sm" style={{ color:"var(--text)" }}>{post.author}</p>
                       <p className="text-xs" style={{ color:"var(--text-muted)" }}>{post.time} · <span className="text-brand-400">{post.category}</span></p>
                     </div>
                     <span className="px-2.5 py-1 rounded-full text-xs font-semibold border" style={{ color:"var(--text-muted)", borderColor:"var(--border)", background:"var(--surface)" }}>{(post.tags||["Post"])[0]}</span>
                   </div>
-                  <h3 className="font-bold text-white mb-2">{post.title}</h3>
+                  <h3 className="font-bold mb-2" style={{ color:"var(--text)" }}>{post.title}</h3>
                   <p className="text-sm leading-relaxed mb-4" style={{ color:"var(--text-muted)" }}>{post.content}</p>
                   {(post as any).image && (
                     <div className="rounded-xl overflow-hidden mb-4 h-48">
@@ -126,11 +126,11 @@ export default function Community() {
                     <motion.div initial={{ height:0, opacity:0 }} animate={{ height:"auto", opacity:1 }} exit={{ height:0, opacity:0 }}
                       className="overflow-hidden border-t" style={{ borderColor:"var(--border)" }}>
                       <div className="p-5">
-                        {[{ name:"Tasnim", text:"This is super helpful! Thank you 🙏", t:"1h" },{ name:"Mehedi", text:"Mock exams are truly game changers!", t:"30m" }].map((c,ci)=>(
+                        {[{ name:"Tasnim", text:"This is super helpful! Thank you", t:"1h" },{ name:"Mehedi", text:"Mock exams are truly game changers!", t:"30m" }].map((c,ci)=>(
                           <div key={ci} className="flex gap-3 mb-3">
                             <div className="w-8 h-8 rounded-full bg-brand-400/20 flex items-center justify-center text-brand-300 font-bold text-xs flex-shrink-0">{c.name[0]}</div>
                             <div className="flex-1 rounded-xl px-3 py-2" style={{ background:"var(--surface)" }}>
-                              <p className="text-xs font-semibold text-white">{c.name} <span style={{ color:"var(--text-muted)" }}>· {c.t}</span></p>
+                              <p className="text-xs font-semibold" style={{ color:"var(--text)" }}>{c.name} <span style={{ color:"var(--text-muted)" }}>· {c.t}</span></p>
                               <p className="text-xs mt-0.5" style={{ color:"var(--text-muted)" }}>{c.text}</p>
                             </div>
                           </div>
@@ -159,14 +159,14 @@ export default function Community() {
             <div className="rounded-2xl p-5 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
               <div className="flex items-center gap-2 mb-4">
                 <RiTrophyFill className="text-yellow-400"/>
-                <h3 className="font-bold text-white">Top Contributors</h3>
+                <h3 className="font-bold" style={{ color:"var(--text)" }}>Top Contributors</h3>
               </div>
               {leaderboard.global.slice(0,5).map((u,i)=>(
                 <div key={i} className="flex items-center gap-3 mb-3 last:mb-0">
                   <span className="text-xs font-bold w-4 flex-shrink-0" style={{ color:"var(--text-muted)" }}>#{i+1}</span>
                   <img src={u.avatar} alt="" loading="lazy" className="w-8 h-8 rounded-lg object-cover border" style={{ borderColor:"var(--border)" }} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">{u.name}</p>
+                    <p className="text-sm font-semibold truncate" style={{ color:"var(--text)" }}>{u.name}</p>
                     <p className="text-xs" style={{ color:"var(--text-muted)" }}>{u.questions.toLocaleString()} Qs</p>
                   </div>
                   <div className="flex items-center gap-1">
@@ -183,7 +183,7 @@ export default function Community() {
             <div className="rounded-2xl p-5 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
               <div className="flex items-center gap-2 mb-4">
                 <RiGroupFill className="text-brand-300"/>
-                <h3 className="font-bold text-white">Study Groups</h3>
+                <h3 className="font-bold" style={{ color:"var(--text)" }}>Study Groups</h3>
               </div>
               {[
                 { name:"SSC 2025 Batch", members:4520, img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=100&q=60" },
@@ -193,7 +193,7 @@ export default function Community() {
                 <div key={i} className="flex items-center gap-3 mb-3 last:mb-0">
                   <img src={g.img} alt="" className="w-10 h-10 rounded-xl object-cover" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-white">{g.name}</p>
+                    <p className="text-sm font-semibold" style={{ color:"var(--text)" }}>{g.name}</p>
                     <p className="text-xs" style={{ color:"var(--text-muted)" }}>{g.members.toLocaleString()} members</p>
                   </div>
                   <button className="text-xs text-brand-400 font-semibold hover:text-brand-300 transition-colors">Join</button>
@@ -205,7 +205,7 @@ export default function Community() {
           {/* Photo wall */}
           <In delay={0.15}>
             <div className="rounded-2xl p-5 border" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
-              <h3 className="font-bold text-white mb-3">Student Life 📸</h3>
+              <h3 className="font-bold mb-3" style={{ color:"var(--text)" }}>Student Life</h3>
               <div className="grid grid-cols-3 gap-1.5">
                 {["photo-1503676260728-1c00da094a0b","photo-1488521787991-ed7bbaae773c","photo-1571260899304-425eee4c7efc","photo-1427504494785-3a9ca7044f45","photo-1523050854058-8df90110c9f1","photo-1529390079861-591de354faf5"].map((id,i)=>(
                   <div key={i} className="aspect-square rounded-xl overflow-hidden">

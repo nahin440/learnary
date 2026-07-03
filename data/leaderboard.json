@@ -1,14 +1,104 @@
 {
   "global": [
-    {"rank":1,"name":"Rafi Ahmed","avatar":"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80","xp":8750,"questions":3250,"accuracy":87,"streak":23,"badge":"🥇"},
-    {"rank":2,"name":"Tasnim Sultana","avatar":"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80","xp":7890,"questions":2980,"accuracy":91,"streak":18,"badge":"🥈"},
-    {"rank":3,"name":"Mehedi Hasan","avatar":"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80","xp":7250,"questions":2750,"accuracy":83,"streak":15,"badge":"🥉"},
-    {"rank":4,"name":"Nusrat Jahan","avatar":"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80","xp":6800,"questions":2500,"accuracy":89,"streak":12,"badge":"🏅"},
-    {"rank":5,"name":"Sabbir Rahman","avatar":"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80","xp":6200,"questions":2300,"accuracy":85,"streak":20,"badge":"🏅"},
-    {"rank":6,"name":"Priya Das","avatar":"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80","xp":5800,"questions":2100,"accuracy":88,"streak":8,"badge":"🏅"},
-    {"rank":7,"name":"Imran Khan","avatar":"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80","xp":5400,"questions":1950,"accuracy":82,"streak":14,"badge":"🏅"},
-    {"rank":8,"name":"Fahmida Akter","avatar":"https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=100&q=80","xp":5000,"questions":1800,"accuracy":86,"streak":10,"badge":"🏅"},
-    {"rank":9,"name":"Tanvir Islam","avatar":"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80","xp":4600,"questions":1650,"accuracy":80,"streak":7,"badge":"🏅"},
-    {"rank":10,"name":"Sharmin Akter","avatar":"https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80","xp":4200,"questions":1500,"accuracy":84,"streak":5,"badge":"🏅"}
+    {
+      "rank": 1,
+      "name": "Rafi Ahmed",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
+      "xp": 8750,
+      "questions": 3250,
+      "accuracy": 87,
+      "streak": 23,
+      "badge": "gold"
+    },
+    {
+      "rank": 2,
+      "name": "Tasnim Sultana",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80",
+      "xp": 7890,
+      "questions": 2980,
+      "accuracy": 91,
+      "streak": 18,
+      "badge": "silver"
+    },
+    {
+      "rank": 3,
+      "name": "Mehedi Hasan",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80",
+      "xp": 7250,
+      "questions": 2750,
+      "accuracy": 83,
+      "streak": 15,
+      "badge": "bronze"
+    },
+    {
+      "rank": 4,
+      "name": "Nusrat Jahan",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",
+      "xp": 6800,
+      "questions": 2500,
+      "accuracy": 89,
+      "streak": 12,
+      "badge": "medal"
+    },
+    {
+      "rank": 5,
+      "name": "Sabbir Rahman",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80",
+      "xp": 6200,
+      "questions": 2300,
+      "accuracy": 85,
+      "streak": 20,
+      "badge": "medal"
+    },
+    {
+      "rank": 6,
+      "name": "Priya Das",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80",
+      "xp": 5800,
+      "questions": 2100,
+      "accuracy": 88,
+      "streak": 8,
+      "badge": "medal"
+    },
+    {
+      "rank": 7,
+      "name": "Imran Khan",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80",
+      "xp": 5400,
+      "questions": 1950,
+      "accuracy": 82,
+      "streak": 14,
+      "badge": "medal"
+    },
+    {
+      "rank": 8,
+      "name": "Fahmida Akter",
+      "avatar": "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=100&q=80",
+      "xp": 5000,
+      "questions": 1800,
+      "accuracy": 86,
+      "streak": 10,
+      "badge": "medal"
+    },
+    {
+      "rank": 9,
+      "name": "Tanvir Islam",
+      "avatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80",
+      "xp": 4600,
+      "questions": 1650,
+      "accuracy": 80,
+      "streak": 7,
+      "badge": "medal"
+    },
+    {
+      "rank": 10,
+      "name": "Sharmin Akter",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80",
+      "xp": 4200,
+      "questions": 1500,
+      "accuracy": 84,
+      "streak": 5,
+      "badge": "medal"
+    }
   ]
 }

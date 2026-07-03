@@ -1,10 +1,10 @@
 [
-  {"id":"ssc","name":"SSC","category":"School","icon":"📚","color":"#0ea5e9","totalSubjects":7,"totalQuestions":12500,"students":450000},
-  {"id":"hsc","name":"HSC","category":"College","icon":"🎓","color":"#8b5cf6","totalSubjects":8,"totalQuestions":15000,"students":380000},
-  {"id":"medical","name":"Medical","category":"University","icon":"⚕️","color":"#ef4444","totalSubjects":5,"totalQuestions":20000,"students":120000},
-  {"id":"engineering","name":"Engineering","category":"University","icon":"⚙️","color":"#f97316","totalSubjects":6,"totalQuestions":18000,"students":200000},
-  {"id":"bcs","name":"BCS","category":"Government","icon":"🏛️","color":"#10b981","totalSubjects":10,"totalQuestions":25000,"students":500000},
-  {"id":"bank","name":"Bank Jobs","category":"Government","icon":"🏦","color":"#eab308","totalSubjects":8,"totalQuestions":16000,"students":300000},
-  {"id":"primary","name":"Primary","category":"School","icon":"🌟","color":"#ec4899","totalSubjects":5,"totalQuestions":8000,"students":220000},
-  {"id":"university","name":"University","category":"University","icon":"🏫","color":"#6366f1","totalSubjects":9,"totalQuestions":22000,"students":350000}
+  {"id":"ssc","name":"SSC","category":"School","icon":"book","color":"#0ea5e9","totalSubjects":7,"totalQuestions":12500,"students":450000},
+  {"id":"hsc","name":"HSC","category":"College","icon":"graduation","color":"#8b5cf6","totalSubjects":8,"totalQuestions":15000,"students":380000},
+  {"id":"medical","name":"Medical","category":"University","icon":"medical","color":"#ef4444","totalSubjects":5,"totalQuestions":20000,"students":120000},
+  {"id":"engineering","name":"Engineering","category":"University","icon":"engineering","color":"#f97316","totalSubjects":6,"totalQuestions":18000,"students":200000},
+  {"id":"bcs","name":"BCS","category":"Government","icon":"government","color":"#10b981","totalSubjects":10,"totalQuestions":25000,"students":500000},
+  {"id":"bank","name":"Bank Jobs","category":"Government","icon":"bank","color":"#eab308","totalSubjects":8,"totalQuestions":16000,"students":300000},
+  {"id":"primary","name":"Primary","category":"School","icon":"star","color":"#ec4899","totalSubjects":5,"totalQuestions":8000,"students":220000},
+  {"id":"university","name":"University","category":"University","icon":"university","color":"#6366f1","totalSubjects":9,"totalQuestions":22000,"students":350000}
 ]

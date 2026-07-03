@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { RiSearchLine, RiFilterLine, RiBookmarkLine, RiBookmarkFill, RiArrowDownSLine, RiLightbulbLine, RiCloseLine } from "react-icons/ri";
+import { RiSearchLine, RiFilterLine, RiBookmarkLine, RiBookmarkFill, RiArrowDownSLine, RiLightbulbLine, RiCloseLine, RiCheckLine, RiSearchEyeLine } from "react-icons/ri";
 import questions from "@/data/questions.json";
 import exams from "@/data/exams.json";
 
@@ -117,7 +117,7 @@ export default function QuestionBank() {
                         style={idx===q.correct?{ borderColor:"rgba(16,185,129,0.4)", background:"rgba(16,185,129,0.1)", color:"#4ade80" }:{ borderColor:"var(--border)", color:"var(--text-muted)" }}>
                         <span className="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0" style={{ background:"var(--surface)" }}>{String.fromCharCode(65+idx)}</span>
                         <span className="flex-1">{opt}</span>
-                        {idx===q.correct && <span className="text-green-400 text-xs font-bold">✓ Correct</span>}
+                        {idx===q.correct && <span className="text-green-400 text-xs font-bold flex items-center gap-1"><RiCheckLine/> Correct</span>}
                       </div>
                     ))}
                     <div className="flex items-start gap-2 p-4 rounded-xl mt-3" style={{ background:"rgba(234,179,8,0.06)", border:"1px solid rgba(234,179,8,0.2)" }}>
@@ -147,7 +147,7 @@ export default function QuestionBank() {
       )}
       {filtered.length===0 && (
         <div className="text-center py-16">
-          <div className="text-5xl mb-4">🔍</div>
+          <div className="text-5xl mb-4 flex justify-center" style={{ color:"var(--text-muted)" }}><RiSearchEyeLine/></div>
           <p className="font-bold text-xl mb-2" style={{ color:"var(--text)" }}>No questions found</p>
           <p style={{ color:"var(--text-muted)" }}>Try adjusting your filters</p>
         </div>

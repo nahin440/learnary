@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { RiStarFill, RiTimeLine, RiPlayCircleFill, RiUserFill, RiBookOpenLine, RiArrowRightLine, RiFireFill } from "react-icons/ri";
+import { getIcon } from "@/lib/icon-map";
 import courses from "@/data/courses.json";
 import exams from "@/data/exams.json";
 
@@ -39,13 +40,16 @@ export default function Courses() {
           style={filter==="all" ? { borderColor:"#0ea5e9", color:"#38bdf8", background:"rgba(14,165,233,0.12)" } : { borderColor:"var(--border)", color:"var(--text-muted)", background:"var(--surface)" }}>
           All
         </button>
-        {exams.map(e=>(
-          <button key={e.id} onClick={() => setFilter(e.id)}
-            className="px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all"
-            style={filter===e.id ? { borderColor:e.color, color:e.color, background:`${e.color}18` } : { borderColor:"var(--border)", color:"var(--text-muted)", background:"var(--surface)" }}>
-            {e.icon} {e.name}
-          </button>
-        ))}
+        {exams.map(e=>{
+          const EIcon = getIcon(e.icon);
+          return (
+            <button key={e.id} onClick={() => setFilter(e.id)}
+              className="px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-all flex items-center gap-1.5"
+              style={filter===e.id ? { borderColor:e.color, color:e.color, background:`${e.color}18` } : { borderColor:"var(--border)", color:"var(--text-muted)", background:"var(--surface)" }}>
+              <EIcon/> {e.name}
+            </button>
+          );
+        })}
       </div>
 
       {/* Course grid */}
@@ -81,7 +85,7 @@ export default function Courses() {
               </div>
 
               <div className="p-5">
-                <h3 className="font-bold text-white mb-2 group-hover:text-brand-300 transition-colors line-clamp-2">{c.title}</h3>
+                <h3 className="font-bold mb-2 group-hover:text-brand-300 transition-colors line-clamp-2" style={{ color:"var(--text)" }}>{c.title}</h3>
                 <div className="flex items-center gap-2 mb-4">
                   <img src={c.instructorAvatar} alt="" loading="lazy" className="w-7 h-7 rounded-full object-cover border" style={{ borderColor:"var(--border)" }} />
                   <span className="text-xs font-medium" style={{ color:"var(--text-muted)" }}>{c.instructor}</span>
@@ -94,7 +98,7 @@ export default function Courses() {
                   </div>
                   <div className="flex items-center gap-1">
                     <RiStarFill className="text-yellow-400"/>
-                    <span className="text-white font-bold">{c.rating}</span>
+                    <span className="font-bold" style={{ color:"var(--text)" }}>{c.rating}</span>
                     <span>({(c.reviews/1000).toFixed(1)}k)</span>
                   </div>
                 </div>
@@ -113,7 +117,7 @@ export default function Courses() {
       <div className="mt-16 mb-4 flex items-end justify-between">
         <div>
           <p className="text-brand-300 text-sm font-bold uppercase tracking-widest mb-1">Expert Faculty</p>
-          <h2 className="font-display text-3xl text-white">Meet Your Instructors</h2>
+          <h2 className="font-display text-3xl" style={{ color:"var(--text)" }}>Meet Your Instructors</h2>
         </div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -122,7 +126,7 @@ export default function Courses() {
             <motion.div whileHover={{ y:-4 }} className="rounded-2xl overflow-hidden border cursor-pointer" style={{ background:"var(--card)", borderColor:"var(--border)" }}>
               <img src={c.instructorAvatar} alt={c.instructor} loading="lazy" className="w-full h-28 object-cover" />
               <div className="p-3 text-center">
-                <p className="text-white font-semibold text-xs truncate">{c.instructor}</p>
+                <p className="font-semibold text-xs truncate" style={{ color:"var(--text)" }}>{c.instructor}</p>
                 <p className="text-xs mt-0.5 truncate" style={{ color:"var(--text-muted)" }}>{c.subject}</p>
               </div>
             </motion.div>

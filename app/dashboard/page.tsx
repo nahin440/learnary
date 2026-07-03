@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { RiFireFill, RiTrophyFill, RiStarFill, RiArrowRightLine, RiPenNibFill, RiFileEditFill, RiFlashlightFill, RiRobot2Fill, RiCheckFill } from "react-icons/ri";
+import { RiFireFill, RiTrophyFill, RiStarFill, RiArrowRightLine, RiPenNibFill, RiFileEditFill, RiFlashlightFill, RiRobot2Fill, RiCheckFill, RiVipCrownFill, RiFileTextFill, RiBookletFill, RiCheckLine, RiCloseLine } from "react-icons/ri";
 import analytics from "@/data/analytics.json";
 import questions from "@/data/questions.json";
 
@@ -19,7 +19,7 @@ export default function Dashboard() {
         <div className="absolute inset-0" style={{ background:"linear-gradient(135deg,rgba(7,14,26,.95),rgba(14,165,233,.15))" }}/>
         <div className="relative z-10">
           <motion.div initial={{ opacity:0,x:-20 }} animate={{ opacity:1,x:0 }} transition={{ duration:.6 }}>
-            <p className="text-brand font-semibold mb-1">Good morning 👋</p>
+            <p className="text-brand font-semibold mb-1">Good morning</p>
             <h1 className="font-display text-4xl text-white mb-2">Welcome back, Rafi!</h1>
             <p style={{ color:"rgba(255,255,255,.6)" }}>You have <span className="text-brand font-semibold">5 chapters</span> due for revision and <span className="text-brand font-semibold">2 mock exams</span> today.</p>
           </motion.div>
@@ -27,7 +27,7 @@ export default function Dashboard() {
             {[{v:"23",s:"Day Streak",icon:<RiFireFill className="text-orange-400"/>,c:"rgba(249,115,22,.15)"},
               {v:"#12",s:"Weekly Rank",icon:<RiTrophyFill className="text-yellow-400"/>,c:"rgba(251,191,36,.15)"},
               {v:"85%",s:"Accuracy",icon:<RiStarFill className="text-green-400"/>,c:"rgba(16,185,129,.15)"},
-              {v:"Lv.42",s:"Level",icon:"⚡",c:"rgba(14,165,233,.15)"}].map((s,i)=>(
+              {v:"Lv.42",s:"Level",icon:<RiVipCrownFill className="text-sky-300"/>,c:"rgba(14,165,233,.15)"}].map((s,i)=>(
               <motion.div key={i} initial={{ opacity:0,y:15 }} animate={{ opacity:1,y:0 }} transition={{ delay:.15+i*.08 }}
                 className="rounded-2xl p-3 text-center border border-white/10" style={{ background:s.c }}>
                 <div className="text-xl mb-1">{s.icon}</div>
@@ -91,7 +91,7 @@ export default function Dashboard() {
           <div className="rounded-2xl p-6 border" style={{ background:"var(--card)", borderColor:"var(--bdr)" }}>
             <h2 className="font-bold mb-4" style={{ color:"var(--txt)" }}>Today's Goals</h2>
             <div className="space-y-3">
-              {[{t:"Practice 50 Questions",done:true,icon:"📝"},{t:"Complete Physics Ch.5",done:false,icon:"⚡"},{t:"Take 1 Mock Exam",done:false,icon:"📋"},{t:"Review Flashcards",done:true,icon:"🃏"},{t:"AI Chat Session",done:false,icon:"🤖"}].map((g,i)=>(
+              {[{t:"Practice 50 Questions",done:true,icon:<RiFileEditFill/>},{t:"Complete Physics Ch.5",done:false,icon:<RiFlashlightFill/>},{t:"Take 1 Mock Exam",done:false,icon:<RiFileTextFill/>},{t:"Review Flashcards",done:true,icon:<RiBookletFill/>},{t:"AI Chat Session",done:false,icon:<RiRobot2Fill/>}].map((g,i)=>(
                 <motion.div key={i} whileHover={{ x:3 }}
                   className="flex items-center gap-3 p-3 rounded-xl border transition-all"
                   style={g.done?{ borderColor:"transparent", opacity:.5 }:{ borderColor:"var(--bdr)", background:"var(--surf)" }}>
@@ -145,7 +145,7 @@ export default function Dashboard() {
                   style={{ background:"var(--surf)", borderColor:"var(--bdr)" }}
                   onMouseEnter={e=>(e.currentTarget.style.borderColor="#0ea5e9")}
                   onMouseLeave={e=>(e.currentTarget.style.borderColor="var(--bdr)")}>
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${i%3!==1?"bg-green-500/20 text-green-400":"bg-red-500/20 text-red-400"}`}>{i%3!==1?"✓":"✗"}</div>
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${i%3!==1?"bg-green-500/20 text-green-400":"bg-red-500/20 text-red-400"}`}>{i%3!==1?<RiCheckLine/>:<RiCloseLine/>}</div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm truncate" style={{ color:"var(--txt)" }}>{q.question.slice(0,52)}…</p>
                     <p className="text-xs mt-0.5" style={{ color:"var(--mut)" }}>{q.subject}</p>

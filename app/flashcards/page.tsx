@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { RiArrowLeftLine, RiArrowRightLine, RiCheckFill, RiCloseLine, RiFlashlightFill, RiShuffleLine } from "react-icons/ri";
+import { RiArrowLeftLine, RiArrowRightLine, RiCheckFill, RiCloseLine, RiFlashlightFill, RiShuffleLine, RiCheckLine } from "react-icons/ri";
 import flashcards from "@/data/flashcards.json";
 
 export default function Flashcards() {
@@ -103,7 +103,7 @@ export default function Flashcards() {
               <p className="text-xs font-medium line-clamp-2" style={{ color:"var(--text)" }}>{c.question}</p>
               <div className="flex items-center justify-between mt-2">
                 <span className="text-xs" style={{ color:"var(--text-muted)" }}>{c.category}</span>
-                {learned.has(c.id) && <span className="text-green-400 text-xs">✓</span>}
+                {learned.has(c.id) && <RiCheckLine className="text-green-400 text-xs"/>}
               </div>
             </motion.button>
           ))}

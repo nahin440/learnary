@@ -5,10 +5,14 @@ import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import HomeNav from "@/components/layout/HomeNav";
 import { RiFireFill, RiTrophyFill, RiStarFill, RiArrowRightLine, RiPlayCircleFill,
   RiCheckboxCircleFill, RiRobot2Fill, RiFlashlightFill, RiBarChartBoxFill,
-  RiShieldCheckFill, RiFileEditFill, RiArrowDownLine, RiUserFill } from "react-icons/ri";
+  RiShieldCheckFill, RiFileEditFill, RiArrowDownLine, RiUserFill,
+  RiFocus3Fill, RiGroupFill, RiBookOpenFill, RiGraduationCapFill,
+  RiRocketFill, RiCheckLine, RiHeartFill, RiVipCrownFill, RiAwardFill,
+  RiMedalFill } from "react-icons/ri";
 import exams from "@/data/exams.json";
 import courses from "@/data/courses.json";
 import leaderboard from "@/data/leaderboard.json";
+import { getIcon } from "@/lib/icon-map";
 
 function FadeIn({children,delay=0,x=0,y=30,once=true,className=""}:any){
   const ref=useRef(null);
@@ -43,10 +47,10 @@ const FEATURES=[
 ];
 
 const STEPS=[
-  {n:"01",title:"Choose Exam",  desc:"SSC, HSC, Medical, Engineering, BCS — every major Bangladeshi exam covered.",  icon:"🎯",c:"#0ea5e9"},
-  {n:"02",title:"Practice Daily",desc:"Adaptive MCQs + AI doubt-clearing + video lectures every single day.",         icon:"📚",c:"#8b5cf6"},
-  {n:"03",title:"Track Growth", desc:"Analytics pinpoint weak chapters; spaced revision reminds you before you forget.",icon:"📊",c:"#10b981"},
-  {n:"04",title:"Ace The Exam", desc:"Mock exams build confidence. learnry students score an average 30% higher.",    icon:"🏆",c:"#fbbf24"},
+  {n:"01",title:"Choose Exam",  desc:"SSC, HSC, Medical, Engineering, BCS — every major Bangladeshi exam covered.",  icon:<RiFocus3Fill/>,c:"#0ea5e9"},
+  {n:"02",title:"Practice Daily",desc:"Adaptive MCQs + AI doubt-clearing + video lectures every single day.",         icon:<RiBookOpenFill/>,c:"#8b5cf6"},
+  {n:"03",title:"Track Growth", desc:"Analytics pinpoint weak chapters; spaced revision reminds you before you forget.",icon:<RiBarChartBoxFill/>,c:"#10b981"},
+  {n:"04",title:"Ace The Exam", desc:"Mock exams build confidence. Learnary students score an average 30% higher.",    icon:<RiTrophyFill/>,c:"#fbbf24"},
 ];
 
 const REVIEWS=[
@@ -57,7 +61,7 @@ const REVIEWS=[
 
 const IMGS=["photo-1523050854058-8df90110c9f1","photo-1571260899304-425eee4c7efc","photo-1488521787991-ed7bbaae773c","photo-1529390079861-591de354faf5","photo-1427504494785-3a9ca7044f45","photo-1503676260728-1c00da094a0b","photo-1541339907198-e08756dedf3f","photo-1580582932707-520aed937b7b"];
 
-const STATS=[{v:"2.5M+",l:"Students",e:"👥"},{v:"500K+",l:"Questions",e:"📝"},{v:"20+",l:"Exams",e:"🎓"},{v:"94%",l:"Pass Rate",e:"⭐"}];
+const STATS=[{v:"2.5M+",l:"Students",e:<RiGroupFill/>},{v:"500K+",l:"Questions",e:<RiFileEditFill/>},{v:"20+",l:"Exams",e:<RiGraduationCapFill/>},{v:"94%",l:"Pass Rate",e:<RiStarFill/>}];
 
 export default function Home(){
   const heroRef=useRef(null);
@@ -77,12 +81,11 @@ export default function Home(){
           <div className="orb w-[400px] h-[400px] top-1/3 -right-20 opacity-15 animate-float-r" style={{background:"radial-gradient(circle,#8b5cf6,transparent)"}}/>
           <div className="orb w-[300px] h-[300px] bottom-1/4 left-1/3 opacity-10 animate-float-slow" style={{background:"radial-gradient(circle,#10b981,transparent)"}}/>
           {[...Array(14)].map((_,i)=>(
-            <motion.div key={i} className="absolute rounded-full opacity-40"
+            <div key={i} className="absolute rounded-full opacity-40 particle-drift"
               style={{left:`${6+i*6.5}%`,top:`${10+(i*43)%75}%`,
                 width:i%3===0?8:i%3===1?5:3,height:i%3===0?8:i%3===1?5:3,
-                background:["#0ea5e9","#8b5cf6","#10b981","#fbbf24","#ec4899"][i%5]}}
-              animate={{y:[-12,12,-12],opacity:[.3,.7,.3]}}
-              transition={{duration:5+i*.8,repeat:Infinity,delay:i*.35,ease:"easeInOut"}}
+                background:["#0ea5e9","#8b5cf6","#10b981","#fbbf24","#ec4899"][i%5],
+                "--pd":`${5+i*.8}s`, "--pdd":`${i*.35}s`} as React.CSSProperties}
             />
           ))}
         </div>
@@ -153,31 +156,28 @@ export default function Home(){
                   <div className="absolute inset-0" style={{background:"linear-gradient(0deg,rgba(7,14,26,.55) 0%,transparent 60%)"}}/>
                 </div>
                 {[
-                  {top:40,left:-40,  icon:<RiTrophyFill className="text-yellow-400 text-xl"/>, v:"Rank #1",         s:"Weekly Board",   c:"rgba(251,191,36,.15)"},
-                  {top:80,right:-32, icon:<RiCheckboxCircleFill className="text-green-400 text-xl"/>,v:"95%",s:"Accuracy",c:"rgba(16,185,129,.15)"},
-                  {bottom:100,right:-28,icon:<RiFireFill className="text-orange-400 text-xl"/>,v:"23-Day Streak!",s:"Keep going 🔥",c:"rgba(249,115,22,.15)"},
-                  {bottom:60,left:-36, icon:<RiRobot2Fill className="text-purple-400 text-xl"/>,v:"AI Explained!",s:"Instant answers",c:"rgba(168,85,247,.15)"},
+                  {top:40,left:-40,  icon:<RiTrophyFill className="text-yellow-400 text-xl"/>, v:"Rank #1",         s:"Weekly Board",   c:"rgba(251,191,36,.15)", anim:"animate-float"},
+                  {top:80,right:-32, icon:<RiCheckboxCircleFill className="text-green-400 text-xl"/>,v:"95%",s:"Accuracy",c:"rgba(16,185,129,.15)", anim:"animate-float-r"},
+                  {bottom:100,right:-28,icon:<RiFireFill className="text-orange-400 text-xl"/>,v:"23-Day Streak!",s:"Keep going",c:"rgba(249,115,22,.15)", anim:"animate-float-slow"},
+                  {bottom:60,left:-36, icon:<RiRobot2Fill className="text-purple-400 text-xl"/>,v:"AI Explained!",s:"Instant answers",c:"rgba(168,85,247,.15)", anim:"animate-float"},
                 ].map((c,i)=>(
-                  <motion.div key={i} className="absolute glass rounded-2xl px-4 py-3 border"
-                    style={{...{top:c.top,bottom:(c as any).bottom,left:(c as any).left,right:(c as any).right},background:c.c,borderColor:"rgba(14,165,233,.2)"}}
-                    animate={{y:[i%2===0?-6:6,i%2===0?6:-6,i%2===0?-6:6]}}
-                    transition={{duration:4+i,repeat:Infinity,ease:"easeInOut"}}>
+                  <div key={i} className={`absolute glass rounded-2xl px-4 py-3 border ${c.anim}`}
+                    style={{...{top:c.top,bottom:(c as any).bottom,left:(c as any).left,right:(c as any).right},background:c.c,borderColor:"rgba(14,165,233,.2)"}}>
                     <div className="flex items-center gap-2.5">
                       {c.icon}
                       <div><p className="font-bold text-white text-sm">{c.v}</p><p className="text-xs" style={{color:"rgba(255,255,255,.6)"}}>{c.s}</p></div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </motion.div>
             </div>
           </div>
         </motion.div>
 
-        <motion.div animate={{y:[0,8,0]}} transition={{duration:2,repeat:Infinity}}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-10" style={{color:"var(--mut)"}}>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-10 animate-bounce-soft" style={{color:"var(--mut)"}}>
           <span className="text-xs uppercase tracking-widest">Scroll</span>
           <RiArrowDownLine className="text-brand"/>
-        </motion.div>
+        </div>
       </section>
 
       {/* ── TICKER ── */}
@@ -185,7 +185,7 @@ export default function Home(){
         <div className="flex animate-ticker" style={{width:"max-content"}}>
           {[...STATS,...STATS,...STATS,...STATS].map((s,i)=>(
             <span key={i} className="inline-flex items-center gap-2.5 px-8 text-sm font-semibold flex-shrink-0" style={{color:"var(--mut)"}}>
-              <span className="text-xl">{s.e}</span>
+              <span className="text-xl" style={{ color:"#38bdf8" }}>{s.e}</span>
               <span className="font-display text-2xl" style={{color:"var(--txt)"}}>{s.v}</span>
               <span>{s.l}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-brand mx-4 inline-block"/>
@@ -200,7 +200,7 @@ export default function Home(){
           {STATS.map((s,i)=>(
             <FadeIn key={i} delay={i*.1}>
               <motion.div whileHover={{scale:1.05,y:-4}} className="rounded-2xl p-6 text-center c-card c-card-hover">
-                <div className="text-4xl mb-3">{s.e}</div>
+                <div className="text-4xl mb-3 flex justify-center" style={{ color:"#38bdf8" }}>{s.e}</div>
                 <p className="font-display text-5xl g-text font-bold">{s.v}</p>
                 <p className="text-sm mt-2" style={{color:"var(--mut)"}}>{s.l}</p>
               </motion.div>
@@ -218,14 +218,16 @@ export default function Home(){
             <p className="mt-4 text-lg max-w-2xl mx-auto" style={{color:"var(--mut)"}}>From school boards to government jobs — one platform, every exam.</p>
           </FadeIn>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-            {exams.map((ex,i)=>(
+            {exams.map((ex,i)=>{
+              const ExIcon = getIcon(ex.icon);
+              return (
               <FadeIn key={ex.id} delay={i*.07}>
                 <Link href="/dashboard">
                   <motion.div whileHover={{y:-8,scale:1.03}} whileTap={{scale:.97}}
                     className="group relative rounded-2xl p-5 c-card c-card-hover cursor-pointer overflow-hidden">
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl"
                       style={{background:`radial-gradient(circle at 50% 0%,${ex.color}22,transparent 70%)`}}/>
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-4 transition-transform group-hover:scale-110" style={{background:`${ex.color}22`}}>{ex.icon}</div>
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-4 transition-transform group-hover:scale-110" style={{background:`${ex.color}22`,color:ex.color}}><ExIcon/></div>
                     <h3 className="font-bold text-lg mb-0.5" style={{color:"var(--txt)"}}>{ex.name}</h3>
                     <p className="text-xs mb-1.5" style={{color:"var(--mut)"}}>{ex.totalSubjects} Subjects</p>
                     <p className="text-sm font-bold" style={{color:ex.color}}>{ex.totalQuestions.toLocaleString()} Qs</p>
@@ -233,7 +235,8 @@ export default function Home(){
                   </motion.div>
                 </Link>
               </FadeIn>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -279,7 +282,7 @@ export default function Home(){
               <FadeIn key={i} delay={i*.1}>
                 <motion.div whileHover={{y:-5}} className="relative rounded-2xl p-6 c-card c-card-hover">
                   {i<3&&<div className="hidden lg:block absolute top-10 -right-3 w-6 h-px" style={{background:`linear-gradient(90deg,${s.c},transparent)`}}/>}
-                  <div className="text-4xl mb-3">{s.icon}</div>
+                  <div className="text-4xl mb-3" style={{ color:s.c }}>{s.icon}</div>
                   <div className="font-display text-6xl font-bold mb-3 select-none" style={{color:`${s.c}30`}}>{s.n}</div>
                   <h3 className="font-bold text-base mb-2" style={{color:"var(--txt)"}}>{s.title}</h3>
                   <p className="text-sm leading-relaxed" style={{color:"var(--mut)"}}>{s.desc}</p>
@@ -296,11 +299,11 @@ export default function Home(){
           <FadeIn>
             <Pill>Why Students Trust Us</Pill>
             <h2 className="font-display mb-5" style={{fontSize:"clamp(2rem,4vw,3rem)",color:"var(--txt)"}}>Built Different, <span className="g-text">Stacked Right</span></h2>
-            <p className="text-lg mb-8 leading-relaxed" style={{color:"var(--mut)"}}>From verified content to real-time AI support — every layer of learnry is designed around one goal: your next exam.</p>
+            <p className="text-lg mb-8 leading-relaxed" style={{color:"var(--mut)"}}>From verified content to real-time AI support — every layer of Learnary is designed around one goal: your next exam.</p>
             <div className="space-y-3">
-              {[{icon:"✅",t:"Board-verified answer keys"},{icon:"⚡",t:"Sub-second AI response time"},{icon:"🔒",t:"Your data, always private"}].map((f,i)=>(
+              {[{icon:<RiCheckboxCircleFill/>,t:"Board-verified answer keys"},{icon:<RiFlashlightFill/>,t:"Sub-second AI response time"},{icon:<RiShieldCheckFill/>,t:"Your data, always private"}].map((f,i)=>(
                 <div key={i} className="flex items-center gap-3">
-                  <span className="text-lg">{f.icon}</span>
+                  <span className="text-lg text-green-400">{f.icon}</span>
                   <span className="text-sm font-medium" style={{color:"var(--txt)"}}>{f.t}</span>
                 </div>
               ))}
@@ -396,7 +399,7 @@ export default function Home(){
                   onMouseLeave={e=>(e.currentTarget.style.borderColor="var(--bdr)")}>
                   <div className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm flex-shrink-0"
                     style={i===0?{background:"rgba(251,191,36,.2)",color:"#fbbf24"}:i===1?{background:"rgba(148,163,184,.2)",color:"#94a3b8"}:i===2?{background:"rgba(249,115,22,.2)",color:"#f97316"}:{background:"var(--surf)",color:"var(--mut)"}}>
-                    {i<3?["🥇","🥈","🥉"][i]:`#${u.rank}`}
+                    {i<3?[<RiVipCrownFill key="g"/>,<RiAwardFill key="s"/>,<RiAwardFill key="b"/>][i]:`#${u.rank}`}
                   </div>
                   <img src={u.avatar} alt="" className="w-10 h-10 rounded-xl object-cover border" style={{borderColor:"var(--bdr)"}}/>
                   <div className="flex-1 min-w-0">
@@ -467,7 +470,7 @@ export default function Home(){
                 <div className="absolute inset-0 opacity-[.04] grid-bg"/>
               </div>
               <div className="relative z-10 text-center py-20 px-8">
-                <motion.div animate={{rotate:[0,12,-12,0],scale:[1,1.1,1]}} transition={{duration:3,repeat:Infinity}} className="text-6xl mb-6 inline-block">🚀</motion.div>
+                <div className="rocket-wiggle text-6xl mb-6" style={{ color:"#38bdf8" }}><RiRocketFill/></div>
                 <h2 className="font-display text-white mb-4" style={{fontSize:"clamp(2rem,5vw,4rem)"}}>Ready to Start <span className="g-text">Winning?</span></h2>
                 <p className="text-lg mb-10 max-w-2xl mx-auto" style={{color:"rgba(255,255,255,.6)"}}>Join 2.5 million students. Free forever. No credit card.</p>
                 <div className="flex flex-wrap justify-center gap-4 mb-8">
@@ -475,7 +478,9 @@ export default function Home(){
                   <Link href="/courses"><motion.button whileHover={{scale:1.05}} whileTap={{scale:.97}} className="btn-ghost px-10 py-4 text-lg">Browse Courses</motion.button></Link>
                 </div>
                 <div className="flex flex-wrap justify-center gap-6 text-sm" style={{color:"rgba(255,255,255,.45)"}}>
-                  {["✓ No credit card","✓ Instant access","✓ 500K+ MCQs free","✓ Cancel anytime"].map(t=><span key={t}>{t}</span>)}
+                  {["No credit card","Instant access","500K+ MCQs free","Cancel anytime"].map(t=>(
+                    <span key={t} className="flex items-center gap-1.5"><RiCheckLine className="text-green-400"/>{t}</span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -490,7 +495,7 @@ export default function Home(){
             <div className="col-span-2">
               <div className="flex items-center gap-2.5 mb-4">
                 <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{background:"linear-gradient(135deg,#0ea5e9,#0369a1)"}}><RiFireFill className="text-white"/></div>
-                <span className="font-display text-xl" style={{color:"var(--txt)"}}>learnry</span>
+                <span className="font-display text-xl" style={{color:"var(--txt)"}}>Learnary</span>
               </div>
               <p className="text-sm leading-relaxed" style={{color:"var(--mut)"}}>Bangladesh's most loved exam prep platform. Smart learning for smart students.</p>
             </div>
@@ -504,7 +509,7 @@ export default function Home(){
             ))}
           </div>
           <div className="border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{borderColor:"var(--bdr)"}}>
-            <p className="text-sm" style={{color:"var(--mut)"}}>© 2025 learnry. Developed by Zero Degree Corporation.</p>
+            <p className="text-sm flex items-center gap-1.5" style={{color:"var(--mut)"}}>© 2025 Learnary. Made with <RiHeartFill className="text-red-400 text-xs"/> for Bangladeshi students.</p>
             <div className="flex gap-4 text-sm" style={{color:"var(--mut)"}}>
               {["Terms","Privacy","Cookies"].map(t=><a key={t} href="#" className="hover:text-brand transition-colors">{t}</a>)}
             </div>

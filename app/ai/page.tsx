@@ -1,29 +1,31 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { RiRobot2Fill, RiSendPlaneFill, RiRefreshLine } from "react-icons/ri";
+import { RiRobot2Fill, RiSendPlaneFill, RiRefreshLine, RiLightbulbFlashFill, RiFileEditFill, RiBookOpenFill, RiCalendarEventFill, RiSearchEyeLine, RiFlashlightFill } from "react-icons/ri";
 
 const suggestions = [
-  { icon:"💡", label:"Explain a concept", prompt:"Explain photosynthesis in simple terms with examples" },
-  { icon:"📝", label:"Generate MCQs",     prompt:"Generate 5 MCQs on Newton's Laws of Motion for SSC" },
-  { icon:"📚", label:"Chapter summary",   prompt:"Summarize the Periodic Table chapter for HSC Chemistry" },
-  { icon:"🗓️", label:"Study plan",        prompt:"Create a 30-day BCS exam preparation study plan" },
-  { icon:"🔍", label:"Weak area help",    prompt:"Help me improve in Organic Chemistry for HSC" },
-  { icon:"⚡", label:"Quick revision",    prompt:"Quick revision of Cell Biology for Medical admission" },
+  { icon:RiLightbulbFlashFill, label:"Explain a concept", prompt:"Explain photosynthesis in simple terms with examples" },
+  { icon:RiFileEditFill,       label:"Generate MCQs",     prompt:"Generate 5 MCQs on Newton's Laws of Motion for SSC" },
+  { icon:RiBookOpenFill,       label:"Chapter summary",   prompt:"Summarize the Periodic Table chapter for HSC Chemistry" },
+  { icon:RiCalendarEventFill,  label:"Study plan",        prompt:"Create a 30-day BCS exam preparation study plan" },
+  { icon:RiSearchEyeLine,      label:"Weak area help",    prompt:"Help me improve in Organic Chemistry for HSC" },
+  { icon:RiFlashlightFill,     label:"Quick revision",    prompt:"Quick revision of Cell Biology for Medical admission" },
 ];
 
 const demoReply = (msg: string) => {
   const lo = msg.toLowerCase();
-  if (lo.includes("photosynthesis")) return `## Photosynthesis 🌿\n\nPhotosynthesis is how plants convert sunlight into food.\n\n**The equation:**\n> 6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂\n\n**Two key stages:**\n1. **Light Reactions** (thylakoid) — captures light, splits water, releases O₂\n2. **Calvin Cycle** (stroma) — fixes CO₂ into glucose\n\n**Exam tips:** ✅ Occurs in chloroplasts ✅ Chlorophyll absorbs light ✅ Glucose is the product`;
-  if (lo.includes("newton") || lo.includes("mcq")) return `## MCQs — Newton's Laws\n\n**Q1.** F = ma represents which law?\n- A) First Law\n- **B) Second Law ✅**\n- C) Third Law\n\n*F = mass × acceleration (Second Law)*\n\n**Q2.** A rocket launch demonstrates which law?\n- A) First Law\n- B) Second Law\n- **C) Third Law ✅**\n\n*Action = exhaust, Reaction = rocket upward*\n\n**Q3.** Inertia depends on:\n- A) Velocity\n- **B) Mass ✅**\n- C) Acceleration`;
-  if (lo.includes("study plan") || lo.includes("30-day") || lo.includes("bcs")) return `## 30-Day BCS Study Plan 📅\n\n**Week 1-2: Foundation**\n- 2 hrs theory + 30 questions/day\n- Focus: Bangla, English, Math basics\n- Use AI to clarify doubts instantly\n\n**Week 3-4: Practice**\n- 50+ MCQs/day from question bank\n- Previous year BCS papers (2015-2023)\n- 1 full mock exam each weekend\n\n**Week 5-6: Revision**\n- Weak area targeting from analytics\n- All bookmarked questions review\n- 3 full mock exams per week\n\n**Daily routine:** Morning theory → Afternoon practice → Evening review ✅`;
-  return `## Great question! 📚\n\nBased on your query about **"${msg.slice(0,40)}…"**, here's what I can help with:\n\nThis topic is crucial for your exam preparation. Let me break it down into key concepts:\n\n**Core Principles:**\n1. Foundation concepts you must master\n2. Common exam patterns and question types\n3. High-yield topics that appear frequently\n\n**Study Strategy:**\n- Practice daily with targeted MCQs\n- Use flashcards for key definitions\n- Review weak areas with detailed explanations\n\nWant me to generate specific practice questions or create a revision plan? 🎯`;
+  if (lo.includes("photosynthesis")) return `## Photosynthesis\n\nPhotosynthesis is how plants convert sunlight into food.\n\n**The equation:**\n> 6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂\n\n**Two key stages:**\n1. **Light Reactions** (thylakoid) — captures light, splits water, releases O₂\n2. **Calvin Cycle** (stroma) — fixes CO₂ into glucose\n\n**Exam tips:** Occurs in chloroplasts. Chlorophyll absorbs light. Glucose is the product.`;
+  if (lo.includes("newton") || lo.includes("mcq")) return `## MCQs — Newton's Laws\n\n**Q1.** F = ma represents which law?\n- A) First Law\n- **B) Second Law — correct**\n- C) Third Law\n\n*F = mass × acceleration (Second Law)*\n\n**Q2.** A rocket launch demonstrates which law?\n- A) First Law\n- B) Second Law\n- **C) Third Law — correct**\n\n*Action = exhaust, Reaction = rocket upward*\n\n**Q3.** Inertia depends on:\n- A) Velocity\n- **B) Mass — correct**\n- C) Acceleration`;
+  if (lo.includes("study plan") || lo.includes("30-day") || lo.includes("bcs")) return `## 30-Day BCS Study Plan\n\n**Week 1-2: Foundation**\n- 2 hrs theory + 30 questions/day\n- Focus: Bangla, English, Math basics\n- Use AI to clarify doubts instantly\n\n**Week 3-4: Practice**\n- 50+ MCQs/day from question bank\n- Previous year BCS papers (2015-2023)\n- 1 full mock exam each weekend\n\n**Week 5-6: Revision**\n- Weak area targeting from analytics\n- All bookmarked questions review\n- 3 full mock exams per week\n\n**Daily routine:** Morning theory → Afternoon practice → Evening review`;
+  return `## Great question!\n\nBased on your query about **"${msg.slice(0,40)}…"**, here's what I can help with:\n\nThis topic is crucial for your exam preparation. Let me break it down into key concepts:\n\n**Core Principles:**\n1. Foundation concepts you must master\n2. Common exam patterns and question types\n3. High-yield topics that appear frequently\n\n**Study Strategy:**\n- Practice daily with targeted MCQs\n- Use flashcards for key definitions\n- Review weak areas with detailed explanations\n\nWant me to generate specific practice questions or create a revision plan?`;
 };
 
 type Msg = { role:"user"|"ai"; text:string };
 
+const WELCOME = "## Hey there! I'm **Learnary AI**!\n\nI can help you with:\n- **Explaining** complex concepts simply\n- **Generating** custom MCQs for practice\n- **Creating** personalized study plans\n- **Summarizing** chapters for quick revision\n\nWhat would you like to learn today?";
+
 export default function AI() {
-  const [msgs, setMsgs] = useState<Msg[]>([{ role:"ai", text:"## Hey there! 👋 I'm **learnry AI**!\n\nI can help you with:\n- **Explaining** complex concepts simply\n- **Generating** custom MCQs for practice\n- **Creating** personalized study plans\n- **Summarizing** chapters for quick revision\n\nWhat would you like to learn today?" }]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ role:"ai", text:WELCOME }]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -42,10 +44,9 @@ export default function AI() {
   };
 
   const renderText = (t: string) => t
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
-    .replace(/## (.*)/g, '<h3 class="font-display text-lg text-white mb-2 mt-3">$1</h3>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--text)">$1</strong>')
+    .replace(/## (.*)/g, '<h3 class="font-display text-lg mb-2 mt-3" style="color:var(--text)">$1</h3>')
     .replace(/> (.*)/g, '<blockquote class="border-l-2 border-brand-400 pl-3 my-2 text-brand-200 italic">$1</blockquote>')
-    .replace(/✅/g, '<span class="text-green-400">✅</span>')
     .replace(/\n/g, '<br/>');
 
   return (
@@ -60,7 +61,7 @@ export default function AI() {
             <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-400 rounded-full border-2" style={{ borderColor:"var(--card)" }}/>
           </div>
           <div>
-            <p className="font-bold text-white">learnry AI</p>
+            <p className="font-bold" style={{ color:"var(--text)" }}>Learnary AI</p>
             <div className="flex items-center gap-1.5 text-xs" style={{ color:"var(--text-muted)" }}>
               <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"/>
               Always ready to help
@@ -68,7 +69,7 @@ export default function AI() {
           </div>
         </div>
         <motion.button whileHover={{ scale:1.05 }} whileTap={{ scale:0.95 }}
-          onClick={() => setMsgs([{ role:"ai", text:"## Hey there! 👋 I'm **learnry AI**!\n\nWhat would you like to learn today?" }])}
+          onClick={() => setMsgs([{ role:"ai", text:WELCOME }])}
           className="flex items-center gap-2 px-3 py-1.5 rounded-xl border text-sm transition-all"
           style={{ background:"var(--surface)", borderColor:"var(--border)", color:"var(--text-muted)" }}>
           <RiRefreshLine/> Clear
@@ -114,16 +115,19 @@ export default function AI() {
         <div className="px-4 sm:px-6 pb-3 flex-shrink-0">
           <p className="text-xs mb-2.5" style={{ color:"var(--text-muted)" }}>Try asking:</p>
           <div className="flex flex-wrap gap-2">
-            {suggestions.map((s,i)=>(
-              <motion.button key={i} whileHover={{ scale:1.03 }} whileTap={{ scale:0.97 }}
-                onClick={()=>send(s.prompt)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm transition-all"
-                style={{ background:"var(--surface)", borderColor:"var(--border)", color:"var(--text-muted)" }}
-                onMouseEnter={e=>{e.currentTarget.style.borderColor="#a855f7"; e.currentTarget.style.color="white";}}
-                onMouseLeave={e=>{e.currentTarget.style.borderColor="var(--border)"; e.currentTarget.style.color="var(--text-muted)";}}>
-                {s.icon} {s.label}
-              </motion.button>
-            ))}
+            {suggestions.map((s,i)=>{
+              const SIcon = s.icon;
+              return (
+                <motion.button key={i} whileHover={{ scale:1.03 }} whileTap={{ scale:0.97 }}
+                  onClick={()=>send(s.prompt)}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm transition-all"
+                  style={{ background:"var(--surface)", borderColor:"var(--border)", color:"var(--text-muted)" }}
+                  onMouseEnter={e=>{e.currentTarget.style.borderColor="#a855f7"; e.currentTarget.style.color="var(--text)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.borderColor="var(--border)"; e.currentTarget.style.color="var(--text-muted)";}}>
+                  <SIcon className="text-purple-400" /> {s.label}
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       )}

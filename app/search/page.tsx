@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { RiSearchLine, RiCloseLine } from "react-icons/ri";
+import { RiSearchLine, RiCloseLine, RiSearchEyeLine } from "react-icons/ri";
 import questions from "@/data/questions.json";
 import courses from "@/data/courses.json";
 import subjects from "@/data/subjects.json";
@@ -99,7 +99,7 @@ export default function Search() {
             )}
             {total===0 && (
               <div className="text-center py-12">
-                <div className="text-5xl mb-4">🔍</div>
+                <div className="text-5xl mb-4 flex justify-center" style={{ color:"var(--text-muted)" }}><RiSearchEyeLine/></div>
                 <p className="font-bold text-xl mb-2" style={{ color:"var(--text)" }}>No results found</p>
                 <p style={{ color:"var(--text-muted)" }}>Try different keywords</p>
               </div>
